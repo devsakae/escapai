@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Escapaí — Escape room na sua TV</title>
+<meta name="description" content="Escape rooms brasileiros para jogar no sofá: a história na TV, pistas diferentes no celular de cada jogador. Sem baixar aplicativo.">
+<style>
+:root{--bg:#0d0a14;--panel:#171126;--panel2:#201739;--ink:#fff7e8;--muted:#c9bdd8;--gold:#ffc94d;--pink:#ff5d8f;--teal:#37e0c8;--violet:#8b6cff;--line:#ffffff22;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(900px 500px at 85% -5%,#5b2a86aa,transparent 60%),radial-gradient(700px 500px at -10% 30%,#0d5c5c88,transparent 60%),var(--bg);color:var(--ink)}
+a{color:inherit} .wrap{width:min(1160px,92vw);margin:auto}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:#0d0a14cc;border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+.logo{font-weight:950;font-size:28px;letter-spacing:-.04em}.logo span{color:var(--gold)}
+.links{display:flex;gap:22px;color:var(--muted);font-weight:650}.links a{text-decoration:none}.links a:hover{color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:999px;padding:14px 22px;font-weight:900;text-decoration:none;cursor:pointer;transition:.2s}
+.btn:hover{transform:translateY(-2px)} .btn-gold{background:var(--gold);color:#241300;box-shadow:0 12px 35px #ffc94d44}
+.btn-ghost{background:#ffffff12;color:#fff;border:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:72px 0 54px}
+.eyebrow{display:inline-block;padding:7px 12px;border:1px solid #ffc94d66;border-radius:999px;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+h1{font-size:clamp(44px,7vw,82px);line-height:.95;letter-spacing:-.055em;margin:20px 0}h1 em{font-style:normal;color:var(--gold)}
+.lead{font-size:20px;line-height:1.55;color:var(--muted);max-width:620px}.cta{display:flex;gap:14px;flex-wrap:wrap;margin:28px 0}
+.proof{display:flex;gap:18px;flex-wrap:wrap;color:var(--muted);font-size:14px}.proof b{color:#fff}
+.tv{background:linear-gradient(160deg,#2b1b4d,#120d22);border:1px solid var(--line);border-radius:28px;padding:18px;box-shadow:0 35px 90px #000a;transform:rotate(1deg)}
+.screen{border-radius:18px;overflow:hidden;background:radial-gradient(circle at 70% 20%,#ffcf70 0 8%,transparent 9%),linear-gradient(160deg,#1b4d5c,#10182f 55%,#3a174d);min-height:330px;padding:26px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.screen:before{content:"";position:absolute;inset:auto -10% -35% -10%;height:65%;background:linear-gradient(165deg,transparent 45%,#07111f 46%),linear-gradient(195deg,transparent 45%,#0a1a2c 46%);opacity:.95}
+.screen>*{position:relative}.screen small{letter-spacing:.18em;color:var(--teal);font-weight:900}.screen h2{font-size:38px;margin:8px 0;letter-spacing:-.03em}.screen p{color:#e8ddff;margin:0}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.phone{background:#fff;color:#211638;border-radius:16px;padding:14px;font-size:14px}.phone b{display:block;margin-bottom:5px}.phone:nth-child(2){background:#ffe9f2}
+section{padding:64px 0}.section-head{max-width:760px;margin-bottom:30px}.section-head h2{font-size:clamp(34px,5vw,54px);letter-spacing:-.04em;margin:10px 0}.section-head p{color:var(--muted);font-size:18px;line-height:1.55}
+.steps,.games,.compare{display:grid;gap:18px}.steps{grid-template-columns:repeat(4,1fr)}.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.num{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:#241300;font-weight:950;margin-bottom:16px}
+.card p{color:var(--muted);line-height:1.55}.games{grid-template-columns:repeat(3,1fr)}
+.game{overflow:hidden;padding:0;display:flex;flex-direction:column}.poster{min-height:220px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.poster h3{font-size:31px;line-height:1.02;margin:8px 0;letter-spacing:-.03em}.poster small{font-weight:900;letter-spacing:.14em;text-transform:uppercase}
+.p1{background:radial-gradient(circle at 80% 15%,#ffe29a 0 9%,transparent 10%),linear-gradient(155deg,#16697a,#12304d 55%,#25133f)}
+.p2{background:radial-gradient(circle at 50% 28%,#ffd16688,transparent 28%),linear-gradient(160deg,#641f3d,#241026 60%,#0d0a14)}
+.p3{background:radial-gradient(circle at 78% 18%,#b8fff4 0 5%,transparent 6%),linear-gradient(160deg,#16324f,#0b1026 55%,#32184f)}
+.game-body{padding:22px;display:flex;flex-direction:column;gap:14px;flex:1}.meta{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid var(--line);border-radius:999px;padding:6px 10px;color:var(--muted);font-size:13px;font-weight:700}
+.price{margin-top:auto;display:flex;align-items:end;justify-content:space-between;gap:12px}.price strong{font-size:34px;letter-spacing:-.04em}.price span{color:var(--muted);display:block;font-size:13px}
+.demo{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px;align-items:stretch}.demo-box{background:#fff7e8;color:#211638;border-radius:26px;padding:26px}
+.demo-box p{color:#5d5170;line-height:1.55}.clues{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.clue{border:2px dashed #8b6cff66;border-radius:16px;padding:16px;background:#fff}.clue b{color:#6b3df5}
+.lock{display:flex;gap:10px;flex-wrap:wrap}.lock input{flex:1;min-width:180px;border:2px solid #ddd2f5;border-radius:14px;padding:14px;font-size:18px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.msg{min-height:28px;font-weight:800}.hint{background:none;border:0;color:#6b3df5;font-weight:900;cursor:pointer;padding:8px 0}
+.progress{height:10px;background:#e9defc;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:.4s}
+.compare{grid-template-columns:repeat(3,1fr)} .compare strong{font-size:20px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin:10px 0}summary{font-weight:900;cursor:pointer}details p{color:var(--muted);line-height:1.6}
+.final{text-align:center;background:linear-gradient(145deg,#3a1d66,#123c46);border:1px solid var(--line);border-radius:30px;padding:54px 24px}.final h2{font-size:clamp(34px,5vw,56px);margin:0 0 14px;letter-spacing:-.04em}.final p{color:#e6dcff}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-size:14px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,120px);background:#fff;color:#211638;padding:15px 20px;border-radius:16px;font-weight:850;box-shadow:0 20px 60px #000a;transition:.3s;z-index:20;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:900px){.hero,.demo{grid-template-columns:1fr}.steps,.games,.compare{grid-template-columns:1fr 1fr}.links{display:none}}
+@media(max-width:600px){.steps,.games,.compare,.clues{grid-template-columns:1fr}.hero{padding-top:42px}.screen{min-height:280px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="#" style="text-decoration:none">escapa<span>í</span></a>
+<div class="links"><a href="#como-funciona">Como funciona</a><a href="#jogos">Jogos</a><a href="#demo">Demo grátis</a><a href="#faq">Perguntas</a></div>
+<a class="btn btn-gold" href="#jogos">Escolher um jogo</a>
+</nav></div></header>
+
+<main class="wrap">
+<div class="hero">
+<div>
+<span class="eyebrow">Escape room brasileiro · na sua TV</span>
+<h1>O sofá vira a sala. <em>Vocês viram a equipe.</em></h1>
+<p class="lead">A história passa na televisão. Cada jogador recebe pistas diferentes no próprio celular. Ninguém tem a resposta completa — vocês só escapam conversando, deduzindo e rindo juntos.</p>
+<div class="cta"><a class="btn btn-gold" href="#demo">Jogar a demo grátis</a><a class="btn btn-ghost" href="#como-funciona">Como funciona</a></div>
+<div class="proof"><span><b>2 a 6</b> jogadores</span><span><b>Sem baixar</b> aplicativo</span><span><b>Pix ou cartão</b></span><span><b>Link único</b> por compra</span></div>
+</div>
+<div class="tv" aria-label="Exemplo do jogo na televisão e nos celulares">
+<div class="screen"><small>AGORA NA TV</small><h2>O trem parou.<br>A neve está subindo.</h2><p>Vocês têm 60 minutos para encontrar a chave do vagão-cofre.</p></div>
+<div class="phones">
+<div class="phone"><b>Celular da Ana</b>“O maquinista só confiava em quem sabia a ordem das estações…”</div>
+<div class="phone"><b>Celular do Pedro</b>“No bolso do casaco há um bilhete: Serra = 4, Vale = 1…”</div>
+</div></div>
+</div>
+
+<section id="como-funciona">
+<div class="section-head"><span class="eyebrow">Sem montar nada</span><h2>Um link. Uma TV. Todo mundo jogando.</h2><p>Depois da compra, o anfitrião recebe um link único, convida a equipe e abre a história na TV, no notebook ou espelhando o celular.</p></div>
+<div class="steps">
+<article class="card"><div class="num">1</div><h3>Compre e receba o link</h3><p>Pagamento por Pix ou cartão. O acesso chega por e-mail e WhatsApp, para jogar quando quiser.</p></article>
+<article class="card"><div class="num">2</div><h3>Convide a equipe</h3><p>Cada pessoa entra pelo próprio celular com um código da sala. Crianças podem jogar em dupla com um adulto.</p></article>
+<article class="card"><div class="num">3</div><h3>Assista e deduza</h3><p>Vídeos curtos contam a história na TV. As pistas, mensagens e objetos aparecem separados nos celulares.</p></article>
+<article class="card"><div class="num">4</div><h3>Decidam juntos</h3><p>Para abrir cada cadeado, a equipe precisa combinar as pistas e confirmar a resposta em conjunto.</p></article>
+</div></section>
+
+<section id="jogos">
+<div class="section-head"><span class="eyebrow">Catálogo de lançamento</span><h2>Três noites, três mistérios.</h2><p>Preço por equipe, não por pessoa. Quanto maior o grupo, mais barato sai para cada um — e mais divertida fica a discussão.</p></div>
+<div class="games">
+<article class="card game"><div class="poster p1"><small>Família · Serra Gaúcha</small><h3>O Tesouro do Trem da Serra</h3></div><div class="game-body">
+<p>Uma nevasca para o trem entre vinhedos e montanhas. O vagão-cofre guarda uma herança — e alguém trocou a chave de lugar.</p>
+<div class="meta"><span class="chip">2–6 jogadores</span><span class="chip">±60 min</span><span class="chip">A partir de 9 anos</span><span class="chip">Dificuldade leve</span></div>
+<div class="price"><div><span>por equipe</span><strong>R$ 49,90</strong></div><button class="btn btn-gold buy" data-game="O Tesouro do Trem da Serra">Quero jogar</button></div>
+</div></article>
+
+<article class="card game"><div class="poster p2"><small>Mistério · Cinema antigo</small><h3>A Última Sessão do Cinema Central</h3></div><div class="game-body">
+<p>O projetor liga sozinho à meia-noite e exibe cenas que nunca foram filmadas. Quem está tentando contar a verdade?</p>
+<div class="meta"><span class="chip">2–5 jogadores</span><span class="chip">±90 min</span><span class="chip">A partir de 12 anos</span><span class="chip">Dificuldade média</span></div>
+<div class="price"><div><span>por equipe</span><strong>R$ 79,90</strong></div><button class="btn btn-gold buy" data-game="A Última Sessão do Cinema Central">Quero jogar</button></div>
+</div></article>
+
+<article class="card game"><div class="poster p3"><small>Premium · Papéis secretos</small><h3>Sinal Perdido no Farol de Pedra Alta</h3></div><div class="game-body">
+<p>Uma tempestade isola o farol, o rádio recebe mensagens do futuro e um dos jogadores sabe mais do que deveria.</p>
+<div class="meta"><span class="chip">3–6 jogadores</span><span class="chip">±120 min</span><span class="chip">A partir de 14 anos</span><span class="chip">Dificuldade alta</span></div>
+<div class="price"><div><span>por equipe</span><strong>R$ 109,90</strong></div><button class="btn btn-gold buy" data-game="Sinal Perdido no Farol de Pedra Alta">Quero jogar</button></div>
+</div></article>
+</div></section>
+
+<section id="demo">
+<div class="demo">
+<div class="section-head" style="margin:0"><span class="eyebrow">Demo jogável</span><h2>Prove a ideia em 3 cadeados.</h2><p>Esta miniatura roda aqui mesmo, sem cadastro. No jogo completo, cada pista abaixo estaria no celular de uma pessoa diferente — e os vídeos conduziriam a história na TV.</p>
+<p><strong>Regra da casa:</strong> leia as duas pistas em voz alta antes de tentar o código. Escape room bom é conversa, não chute.</p></div>
+<div class="demo-box">
+<div class="progress"><i id="bar"></i></div>
+<h3 id="stageTitle">Cadeado 1 — O bilhete do maquinista</h3>
+<p id="story">O trem parou na neve. A porta do vagão pede um código de 3 números.</p>
+<div class="clues"><div class="clue"><b>Pista da Ana</b><p id="clueA"></p></div><div class="clue"><b>Pista do Pedro</b><p id="clueB"></p></div></div>
+<form class="lock" id="lockForm"><input id="answer" autocomplete="off" placeholder="Digite o código" aria-label="Código do cadeado"><button class="btn btn-gold" type="submit">Tentar abrir</button></form>
+<button class="hint" id="hintBtn" type="button">Preciso de uma dica</button>
+<p class="msg" id="msg" role="status"></p>
+</div></div></section>
+
+<section>
+<div class="section-head"><span class="eyebrow">Por que funciona</span><h2>Melhor que cada um no seu feed.</h2></div>
+<div class="compare">
+<article class="card"><strong>🎬 Cinema interativo</strong><p>Vídeo, trilha e dublagem em português criam o clima de filme — sem precisar sair de casa ou reservar horário.</p></article>
+<article class="card"><strong>📱 Pistas assimétricas</strong><p>Cada celular guarda uma parte da verdade. A criança, o cunhado e a avó podem ter a peça que falta.</p></article>
+<article class="card"><strong>🍕 Preço de uma pizza</strong><p>Uma compra vale para a equipe inteira. Em seis pessoas, o jogo de entrada sai por menos de R$ 8,35 para cada um.</p></article>
+</div></section>
+
+<section id="faq">
+<div class="section-head"><span class="eyebrow">Perguntas frequentes</span><h2>Antes de apagar a luz da sala</h2></div>
+<details><summary>Preciso baixar algum aplicativo?</summary><p>Não. O jogo roda no navegador do celular. A TV só exibe os vídeos da história; também dá para usar notebook, tablet ou espelhar o celular.</p></details>
+<details><summary>Posso jogar com crianças?</summary><p>Sim. O Tesouro do Trem da Serra foi pensado para famílias com crianças a partir de 9 anos, idealmente em dupla com um adulto quando houver leitura mais longa.</p></details>
+<details><summary>E se a gente travar?</summary><p>Cada enigma terá dicas progressivas: primeiro um empurrão, depois uma ajuda forte e, por fim, a solução explicada. Travar faz parte; ficar frustrado, não.</p></details>
+<details><summary>Por quanto tempo o link vale?</summary><p>A proposta é acesso por 12 meses a partir da compra, com uma partida completa por link e possibilidade de reiniciar em caso de problema técnico comprovado.</p></details>
+<details><summary>Posso pedir reembolso?</summary><p>A política final será publicada antes das vendas, respeitando o direito de arrependimento em compras online e as regras para conteúdo digital já acessado.</p></details>
+</section>
+
+<section><div class="final"><h2>Qual mistério entra na sua próxima noite em família?</h2><p>Entre para a lista de lançamento e ajude a escolher qual jogo produzimos primeiro.</p>
+<form id="waitlist" class="lock" style="justify-content:center;max-width:620px;margin:24px auto 0"><input type="email" required placeholder="Seu melhor e-mail" aria-label="Seu e-mail" style="text-transform:none;letter-spacing:0"><button class="btn btn-gold" type="submit">Quero ser avisado</button></form>
+</div></section>
+</main>
+<footer><div class="wrap">Escapaí — projeto brasileiro de escape rooms para TV e celular. Site demonstrativo: checkout e coleta de e-mails ainda não estão ativos.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const stages=[
+{title:"Cadeado 1 — O bilhete do maquinista",story:"O trem parou na neve. A porta do vagão pede um código de 3 números.",a:"A ordem da viagem é: Vale, Serra, Porto.",b:"No mapa: Serra = 4 · Vale = 1 · Porto = 7.",answer:"147",hint:"Use a ordem da pista da Ana e troque cada lugar pelo número do mapa do Pedro.",ok:"A porta range… e abre. Vocês entraram no vagão!"},
+{title:"Cadeado 2 — A mala sem dono",story:"Dentro do vagão, uma mala vibra a cada 10 segundos. O cadeado pede uma palavra.",a:"O adesivo da mala diz: “Eu volto toda noite, mas nunca durmo.”",b:"As letras disponíveis são: A · L · N · U.",answer:"LUA",hint:"O que volta toda noite no céu, usando só as letras disponíveis?",ok:"Clique. Dentro da mala há uma chave dourada e um rádio antigo."},
+{title:"Cadeado 3 — O rádio da estação",story:"O rádio repete três sons. A fechadura final pede o número da plataforma.",a:"Você ouve: apito longo, apito curto, apito longo.",b:"No manual: longo = 2 · curto = 5. Some os três sons.",answer:"9",hint:"2 + 5 + 2. Qual é o total?",ok:"A plataforma 9 aparece na neve. Vocês escaparam — e o trem volta a andar! 🎉"}
+];
+let i=0;
+const $=id=>document.getElementById(id);
+function render(){const s=stages[i];$("stageTitle").textContent=s.title;$("story").textContent=s.story;$("clueA").textContent=s.a;$("clueB").textContent=s.b;$("answer").value="";$("bar").style.width=(i/stages.length*100)+"%";}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),4200);}
+$("lockForm").addEventListener("submit",e=>{e.preventDefault();const v=$("answer").value.trim().toUpperCase();
+ if(v===stages[i].answer){$("msg").textContent=stages[i].ok;i++;$("bar").style.width=(i/stages.length*100)+"%";
+  if(i<stages.length)setTimeout(()=>{render();$("msg").textContent="Próximo cadeado liberado.";},1400);
+  else{$("answer").disabled=true;toast("Demo concluída! Imagine isso com vídeo na TV e uma pista em cada celular.");}}
+ else $("msg").textContent="Ainda não. Leiam as duas pistas em voz alta e tentem de novo.";});
+$("hintBtn").addEventListener("click",()=>{$("msg").textContent="Dica: "+stages[i].hint;});
+document.querySelectorAll(".buy").forEach(b=>b.addEventListener("click",()=>toast(b.dataset.game+": checkout em configuração. Entre para a lista de lançamento abaixo.")));
+$("waitlist").addEventListener("submit",e=>{e.preventDefault();toast("Lista de lançamento ainda em configuração — nenhum e-mail foi enviado ou salvo.");e.target.reset();});
+render();
+</script>
+</body>
+</html>
