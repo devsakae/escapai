@@ -5,6 +5,8 @@ Este repositório contém a página de venda demonstrativa, uma demo jogável de
 levantamento completo do que é preciso para vender o jogo no Brasil.
 
 - Site: `public/index.html` (HTML/CSS/JS puro, sem build)
+- Contas: `public/cadastro.html`, `public/login.html` e `public/conta.html`, com a lógica em
+  `public/js/auth.js` (cadastro, login, sessão, logout e recuperação de senha)
 - Levantamento: [`LEVANTAMENTO.md`](LEVANTAMENTO.md)
 - Jogos e preços-alvo: O Tesouro do Trem da Serra (R$ 49,90), A Última Sessão do Cinema
   Central (R$ 79,90) e Sinal Perdido no Farol de Pedra Alta (R$ 109,90)
@@ -17,6 +19,21 @@ levantamento completo do que é preciso para vender o jogo no Brasil.
 cd public && python3 -m http.server 8000
 # abra http://localhost:8000
 ```
+
+## Cadastro e login
+
+O sistema de contas já está pronto em dois modos, com a mesma interface:
+
+1. **Modo local de teste (ativo agora):** enquanto `public/js/firebase-config.js` estiver
+   com `window.ESCAPAI_FIREBASE_CONFIG = null`, as contas ficam no `localStorage` do
+   navegador de quem testou, com a senha guardada como hash PBKDF2. Serve para testar o
+   fluxo no computador — cada navegador tem suas próprias contas, sem recuperação de senha.
+   Não use uma senha importante nesse modo.
+2. **Firebase Authentication (produção):** crie o projeto Firebase, ative
+   Authentication → Sign-in method → E-mail/senha, registre um app Web e cole o
+   `firebaseConfig` em `public/js/firebase-config.js`. O site passa a usar contas de
+   verdade automaticamente, incluindo o e-mail de recuperação de senha. Confira também
+   Authentication → Settings → Authorized domains (domínio do site e `localhost`).
 
 ## Publicar no Firebase Hosting
 
