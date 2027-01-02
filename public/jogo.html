@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>O Tesouro do Trem da Serra — Escapaí</title>
+<link rel="stylesheet" href="css/escapai.css">
+<style>
+.game-main{padding:34px 0 64px}
+.role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin:24px 0}
+.role-card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:2px solid var(--line);border-radius:24px;padding:24px;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.role-card:hover{border-color:var(--gold)}
+.role-card .icon{font-size:44px;display:block;margin-bottom:10px}
+.role-card h2{margin:0 0 6px;font-size:24px}
+.role-card p{color:var(--muted);line-height:1.5;margin:0}
+.scene{border-radius:28px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(160deg,#1b4d5c,#10182f 55%,#3a174d);padding:34px;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.scene .big{font-size:clamp(70px,14vw,150px);line-height:1;text-align:center;margin-bottom:18px}
+.scene small{letter-spacing:.18em;color:var(--teal);font-weight:900;text-transform:uppercase}
+.scene h1{font-size:clamp(34px,6vw,58px);letter-spacing:-.04em;margin:10px 0}
+.scene p{font-size:clamp(18px,2.6vw,24px);line-height:1.55;color:#e8ddff;max-width:900px}
+.objective{background:#ffc94d22;border:1px solid #ffc94d88;border-radius:16px;padding:16px 18px;font-size:18px;line-height:1.5;margin-top:18px}
+.progress{height:12px;background:#ffffff1c;border-radius:999px;overflow:hidden;margin:18px 0}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transition:.4s}
+.clue-card{background:#fff7e8;color:#211638;border-radius:26px;padding:28px;margin:20px 0}
+.clue-card .who{font-weight:950;color:#6b3df5;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.clue-card h2{margin:8px 0;font-size:30px;letter-spacing:-.03em}
+.clue-card .clue{font-size:21px;line-height:1.6;background:#fff;border:2px dashed #8b6cff66;border-radius:16px;padding:18px;margin:16px 0;white-space:pre-line}
+.lock-form{display:flex;gap:10px;flex-wrap:wrap}
+.lock-form input{flex:1;min-width:200px;border:2px solid #ddd2f5;border-radius:14px;padding:15px;font-size:19px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.msg{min-height:30px;font-weight:850;font-size:18px;margin:14px 0}
+.hint-box{background:#efe7ff;border-radius:14px;padding:14px 16px;line-height:1.55;margin:12px 0;display:none}
+.hint-box.show{display:block}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0}
+.timer{font-weight:950;font-size:20px;color:var(--gold)}
+.name-inputs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.name-inputs label{font-weight:800;display:block;margin-bottom:6px}
+.name-inputs input{width:100%;border:2px solid #ffffff2a;background:#0d0a1488;color:#fff;border-radius:12px;padding:12px;font-size:16px}
+@media(max-width:800px){.role-grid,.name-inputs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">escapa<span>í</span></a>
+<span class="timer" id="timer" hidden>⏱ 00:00</span>
+</nav></div></header>
+
+<main class="wrap game-main" id="app"></main>
+
+<script>
+"use strict";
+const ROLES = {
+  tv:      { icon:"📺", title:"Tela da TV", who:"Para a televisão ou computador da sala", desc:"Mostra a cena, a história e o objetivo de cada cadeado. Quem está com o controle avança a cena quando a equipe abre um cadeado." },
+  adulto:  { icon:"🧑‍✈️", title:"Maquinista", who:"Jogador adulto", desc:"Você guarda os horários, as regras e as instruções do Seu Bento." },
+  filha:   { icon:"🗺️", title:"Cartógrafa", who:"Jogadora de 11 anos", desc:"Você guarda os mapas, as palavras e as sequências do caminho." },
+  sobrinho:{ icon:"🔭", title:"Vigia", who:"Jogador de 9 anos", desc:"Você guarda as cores, os sons, as formas e as contagens. Fique de olho: sua pista costuma ser a que falta!" },
+};
+
+const STAGES = [
+{
+  icon:"🚂❄️", title:"Cadeado 1 — O código da plataforma",
+  story:"A nevasca parou o Trem da Serra no meio do caminho. A porta do vagão de bagagens pede um código de 3 números — e cada um de vocês guarda um dígito.",
+  objective:"Descubram o código de 3 números. Leiam suas pistas em voz alta, na ordem: Maquinista, Cartógrafa, Vigia.",
+  clues:{
+    adulto:"Seu bilhete de maquinista diz:\n“O vagão de bagagens é o vagão número 3.”\nEsse é o PRIMEIRO número do código.",
+    filha:"No seu mapa da estação está escrito:\n“A ponte da serra tem 8 arcos.”\nEsse é o SEGUNDO número do código.",
+    sobrinho:"Você contou as malas azuis na plataforma:\nSão 5 malas azuis.\nEsse é o TERCEIRO número do código."
+  },
+  answers:["385"],
+  hints:["Cada jogador tem um número. Juntem os três na ordem dos papéis.","Maquinista primeiro, Cartógrafa no meio, Vigia por último.","Os números são 3, 8 e 5 — nessa ordem."],
+  ok:"Clique! A porta do vagão de bagagens se abre. Lá dentro, bilhetes antigos voam com o vento gelado…"
+},
+{
+  icon:"🎟️", title:"Cadeado 2 — Os bilhetes furados",
+  story:"Os bilhetes do Seu Bento têm furos em formas diferentes. O último bilhete está sem furo — e a catraca só abre com a forma certa.",
+  objective:"Descubram qual é a próxima forma da sequência.",
+  clues:{
+    adulto:"O manual do Seu Bento diz:\n“O padrão dos furos se repete a cada 3 bilhetes.”",
+    filha:"Você alinhou os bilhetes na ordem e viu os furos:\nCÍRCULO · TRIÂNGULO · QUADRADO · CÍRCULO · TRIÂNGULO · ?",
+    sobrinho:"Você conhece as formas:\n⭕ círculo · 🔺 triângulo · 🟦 quadrado\nQual forma ainda não apareceu na segunda rodada?"
+  },
+  answers:["QUADRADO","□","🟦"],
+  hints:["O padrão tem 3 formas e depois recomeça.","Círculo, triângulo, quadrado… círculo, triângulo…","Falta a terceira forma do padrão: o quadrado."],
+  ok:"A catraca gira! Vocês entram no vagão-restaurante, cheirando a canela e chocolate."
+},
+{
+  icon:"☕🍫", title:"Cadeado 3 — O chocolate quente da Vó Aurora",
+  story:"A cozinheira Dona Lina só libera a chave do próximo vagão depois de provar o chocolate quente da receita da Vó Aurora — na medida exata para a equipe de vocês.",
+  objective:"Quantas colheres de cacau vão na receita para os 3 jogadores?",
+  clues:{
+    adulto:"Vocês são 3 jogadores.\nA receita original é para 4 pessoas.",
+    filha:"O cartão da receita diz:\n“Para 4 pessoas: 6 colheres de cacau.”",
+    sobrinho:"Na gaveta há uma colher medidora especial:\nela mede MEIA colher de cada vez.\nEntão a resposta pode ter “meia” no meio!"
+  },
+  answers:["4,5","4.5","4,5 COLHERES","4.5 COLHERES","9 MEIAS COLHERES","9 MEIAS"],
+  hints:["Primeiro descubram quanto cacau vai para 1 pessoa.","6 colheres para 4 pessoas = 1 colher e meia por pessoa.","1,5 × 3 jogadores = 4,5 colheres."],
+  ok:"Dona Lina prova, fecha os olhos e sorri: “Igualzinho ao da Vó Aurora.” Ela entrega a chave do vagão das malas."
+},
+{
+  icon:"🧳🌈", title:"Cadeado 4 — As malas coloridas",
+  story:"Cinco malas coloridas bloqueiam a passagem. Cada etiqueta tem uma letra — na ordem certa, elas dizem o que vocês procuram.",
+  objective:"Descubram a palavra escondida nas etiquetas das malas.",
+  clues:{
+    adulto:"O bilhete do Seu Bento manda ler as etiquetas nesta ordem de cores:\nVERMELHA → AZUL → VERDE → AMARELA → ROXA",
+    filha:"Você leu as etiquetas de cada mala:\nvermelha = C · azul = H · verde = A · amarela = V · roxa = E",
+    sobrinho:"Você é o especialista em cores:\n🔴 vermelha · 🔵 azul · 🟢 verde · 🟡 amarela · 🟣 roxa\nAponte para cada mala na ordem que o Maquinista falar!"
+  },
+  answers:["CHAVE"],
+  hints:["Sigam a ordem de cores do bilhete do Maquinista.","Primeira letra: a da mala vermelha. Última: a da roxa.","C-H-A-V-E. É o que vocês estão procurando no trem inteiro!"],
+  ok:"As malas se abrem ao mesmo tempo — e dentro de uma delas está um rádio antigo, ainda funcionando."
+},
+{
+  icon:"📻🔊", title:"Cadeado 5 — Os apitos do Seu Bento",
+  story:"O rádio repete os apitos que o Seu Bento fez antes de sumir na neve. A fechadura do vagão-cofre pede um único número.",
+  objective:"Transformem os apitos em um número.",
+  clues:{
+    adulto:"O manual de apitos diz:\n“Apito LONGO vale 2. Apito CURTO vale 1. Some todos os apitos.”",
+    filha:"Você anotou a sequência que o rádio repete:\nLONGO · CURTO · LONGO · CURTO · CURTO",
+    sobrinho:"Você ouviu bem:\nforam 2 apitos longos (tuuu) e 3 apitos curtos (tu).\nConfira contando nos dedos!"
+  },
+  answers:["7"],
+  hints:["Troquem cada apito pelo seu valor e somem.","Longo = 2, curto = 1. São 2 longos e 3 curtos.","2 + 1 + 2 + 1 + 1 = 7."],
+  ok:"A fechadura gira com um estalo. Falta pouco: o vagão-cofre está logo ali, mas a neve bloqueou dois caminhos."
+},
+{
+  icon:"🗺️🏔️", title:"Cadeado 6 — A rota segura",
+  story:"Para chegar ao vagão-cofre, o trem precisa manobrar por uma das três vias da serra. Duas são perigosas hoje.",
+  objective:"Escolham a via segura para o trem passar.",
+  clues:{
+    adulto:"As regras de segurança do Seu Bento:\n“Nunca passe por ponte quebrada.\nNunca entre em túnel escuro sem lanterna — e a nossa quebrou.”",
+    filha:"Seu mapa mostra as três vias:\n• Via do Rio — passa pela ponte\n• Via do Túnel — passa pelo túnel\n• Via do Pinheiro — passa pela floresta",
+    sobrinho:"Você olhou pela janela e viu:\n🌉 a ponte está quebrada no meio!\n🌑 o túnel está totalmente escuro!\n🌲 a floresta de pinheiros está com sol!"
+  },
+  answers:["VIA DO PINHEIRO","PINHEIRO","VIA PINHEIRO"],
+  hints:["Eliminem as vias que quebram as regras do Seu Bento.","Ponte quebrada: não. Túnel escuro sem lanterna: não.","Sobra a via da floresta ensolarada: Via do Pinheiro."],
+  ok:"O trem desliza devagar entre os pinheiros nevados e para bem em frente ao vagão-cofre."
+},
+{
+  icon:"🔐", title:"Cadeado 7 — O disco do cofre",
+  story:"O cofre da Vó Aurora tem um disco giratório que começa no ZERO. O Seu Bento deixou as instruções de giro — mas só quem somar tudo chega ao número final.",
+  objective:"Em qual número o disco para depois de todos os giros?",
+  clues:{
+    adulto:"As instruções do Seu Bento:\n“Gire para a DIREITA 4, depois para a ESQUERDA 1, depois para a DIREITA 6.”",
+    filha:"Você sabe a regra do disco:\nDIREITA soma no número.\nESQUERDA subtrai do número.\nO disco começa no 0.",
+    sobrinho:"Você comanda as direções:\n➡️ direita é para lá · ⬅️ esquerda é para cá\nMostre com a mão para que lado girar em cada passo!"
+  },
+  answers:["9"],
+  hints:["Comecem no 0 e façam um giro de cada vez.","0 + 4 = 4. Depois 4 − 1 = 3.","3 + 6 = 9. O disco para no 9."],
+  ok:"O cofre se abre… mas dentro há só três chaves douradas e um bilhete: “O tesouro só aparece para quem abrir junto.”"
+},
+{
+  icon:"🗝️✨", title:"Cadeado 8 — As três chaves",
+  story:"Cada chave guarda um pedaço da palavra final. Contem até três e falem a palavra juntos — é assim que o baú da Vó Aurora se abre.",
+  objective:"Juntem os pedaços e descubram a palavra final.",
+  clues:{
+    adulto:"Sua chave dourada tem gravado o começo da palavra:\nTESOU…",
+    filha:"Sua chave dourada tem gravado o final da palavra:\n…RO",
+    sobrinho:"Sua chave é a menorzinha e tem um desenho:\n🏆 um baú cheio de medalhas brilhando!\nÉ isso que vocês vão encontrar!"
+  },
+  answers:["TESOURO"],
+  hints:["Juntem o pedaço do Maquinista com o da Cartógrafa.","TESOU + RO…","É o nome do jogo: TESOURO!"],
+  ok:"As três chaves giram juntas. O baú se abre: medalhas da família, fotos antigas da estação e a receita original da Vó Aurora. Vocês escaparam — e o trem volta a andar rumo a Gramado! 🎉"
+},
+];
+
+const app = document.getElementById("app");
+const timerEl = document.getElementById("timer");
+let role = localStorage.getItem("escapai_jogo_role") || "";
+let names = JSON.parse(localStorage.getItem("escapai_jogo_names") || '{"adulto":"Rodrigo","filha":"Letícia","sobrinho":"Sobrinho"}');
+let stage = Number(localStorage.getItem("escapai_jogo_stage_" + (role || "tv")) || 0);
+let startedAt = Number(localStorage.getItem("escapai_jogo_started") || 0);
+let hintsUsed = Number(localStorage.getItem("escapai_jogo_hints") || 0);
+
+function save() {
+  localStorage.setItem("escapai_jogo_names", JSON.stringify(names));
+  if (role) {
+    localStorage.setItem("escapai_jogo_role", role);
+    localStorage.setItem("escapai_jogo_stage_" + role, String(stage));
+  }
+  localStorage.setItem("escapai_jogo_hints", String(hintsUsed));
+}
+function esc(s){return String(s).replace(/[<>&"]/g,"");}
+function normalize(s){
+  return String(s||"").trim().toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g," ");
+}
+function tick(){
+  if(!startedAt){timerEl.hidden=true;return;}
+  timerEl.hidden=false;
+  const sec=Math.floor((Date.now()-startedAt)/1000);
+  timerEl.textContent="⏱ "+String(Math.floor(sec/60)).padStart(2,"0")+":"+String(sec%60).padStart(2,"0");
+}
+setInterval(tick,1000); tick();
+
+function renderStart(){
+  role=""; save();
+  app.innerHTML = `
+    <span class="eyebrow" style="display:inline-block;padding:7px 12px;border:1px solid #ffc94d66;border-radius:999px;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Jogo-teste · 3 jogadores · 35–50 min</span>
+    <h1 style="font-size:clamp(38px,7vw,64px);letter-spacing:-.045em;margin:18px 0 10px">O Tesouro do Trem da Serra</h1>
+    <p style="color:var(--muted);font-size:19px;line-height:1.6;max-width:820px">Uma nevasca parou o trem. O baú da Vó Aurora está no vagão-cofre — e cada jogador guarda pistas que os outros não veem. Abram os 8 cadeados trabalhando em equipe.</p>
+    <div class="name-inputs">
+      <div><label for="n-adulto">Maquinista (adulto)</label><input id="n-adulto" value="${esc(names.adulto)}"></div>
+      <div><label for="n-filha">Cartógrafa (11 anos)</label><input id="n-filha" value="${esc(names.filha)}"></div>
+      <div><label for="n-sobrinho">Vigia (9 anos)</label><input id="n-sobrinho" value="${esc(names.sobrinho)}"></div>
+    </div>
+    <p style="color:var(--muted);line-height:1.6">Em cada aparelho, escolha o papel de quem está com ele. Na TV, escolha <b>Tela da TV</b>. As telas ainda não se sincronizam sozinhas: quando a equipe abrir um cadeado num celular, avancem a cena na TV com o botão dela.</p>
+    <div class="role-grid">
+      ${Object.entries(ROLES).map(([key,r])=>`
+        <button class="role-card" data-role="${key}">
+          <span class="icon">${r.icon}</span>
+          <h2>${r.title}</h2>
+          <p><b>${r.who}.</b> ${r.desc}</p>
+        </button>`).join("")}
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-ghost" id="reset">Recomeçar o jogo do zero</button>
+    </div>`;
+  app.querySelectorAll("[data-role]").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+      names={adulto:document.getElementById("n-adulto").value||"Maquinista",
+             filha:document.getElementById("n-filha").value||"Cartógrafa",
+             sobrinho:document.getElementById("n-sobrinho").value||"Vigia"};
+      role=btn.dataset.role;
+      stage=Number(localStorage.getItem("escapai_jogo_stage_"+role)||0);
+      if(!startedAt){startedAt=Date.now();localStorage.setItem("escapai_jogo_started",String(startedAt));}
+      save(); render();
+    });
+  });
+  document.getElementById("reset").addEventListener("click",()=>{
+    Object.keys(localStorage).filter(k=>k.startsWith("escapai_jogo_")).forEach(k=>localStorage.removeItem(k));
+    stage=0;startedAt=0;hintsUsed=0;tick();renderStart();
+  });
+}
+
+function renderVictory(){
+  const mins=startedAt?Math.max(1,Math.round((Date.now()-startedAt)/60000)):0;
+  app.innerHTML=`
+    <div class="scene"><div class="big">🏆🚂</div>
+      <small>Vocês escaparam</small>
+      <h1>O tesouro é de vocês!</h1>
+      <p>Medalhas da família, fotos antigas da estação e a receita original do chocolate quente da Vó Aurora. O Trem da Serra volta a andar rumo a Gramado — com a melhor equipe a bordo: ${esc(names.adulto)}, ${esc(names.filha)} e ${esc(names.sobrinho)}.</p>
+      <div class="objective">⏱ Tempo da equipe: cerca de ${mins} min · 💡 Dicas usadas neste aparelho: ${hintsUsed}</div>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-gold" id="again">Jogar de novo</button>
+      <a class="btn btn-ghost" href="index.html">Voltar ao site</a>
+    </div>`;
+  document.getElementById("again").addEventListener("click",()=>{
+    Object.keys(localStorage).filter(k=>k.startsWith("escapai_jogo_")).forEach(k=>localStorage.removeItem(k));
+    stage=0;startedAt=0;hintsUsed=0;tick();renderStart();
+  });
+}
+
+function render(){
+  if(!role) return renderStart();
+  if(stage>=STAGES.length) return renderVictory();
+  const s=STAGES[stage];
+  const pct=Math.round(stage/STAGES.length*100);
+  let body="";
+  if(role==="tv"){
+    body=`
+    <div class="scene"><div class="big">${s.icon}</div>
+      <small>Cadeado ${stage+1} de ${STAGES.length}</small>
+      <h1>${s.title}</h1>
+      <p>${s.story}</p>
+      <div class="objective">🎯 ${s.objective}</div>
+    </div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="toolbar">
+      <button class="btn btn-gold" id="advance">A equipe abriu este cadeado →</button>
+      ${stage>0?'<button class="btn btn-ghost" id="back">← Cena anterior</button>':""}
+      <button class="btn btn-ghost" id="change">Trocar de papel</button>
+    </div>
+    <p style="color:var(--muted)">As pistas estão nos celulares de ${esc(names.adulto)} (Maquinista), ${esc(names.filha)} (Cartógrafa) e ${esc(names.sobrinho)} (Vigia). Ninguém abre sozinho!</p>`;
+  } else {
+    const r=ROLES[role];
+    body=`
+    <span class="eyebrow" style="display:inline-block;padding:7px 12px;border:1px solid #ffc94d66;border-radius:999px;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase">${r.icon} ${esc(names[role])} · ${r.title}</span>
+    <h1 style="font-size:clamp(30px,6vw,46px);letter-spacing:-.04em;margin:16px 0 8px">${s.title}</h1>
+    <p style="color:var(--muted);font-size:18px;line-height:1.6">${s.story}</p>
+    <div class="objective">🎯 ${s.objective}</div>
+    <div class="progress"><i style="width:${pct}%"></i></div>
+    <div class="clue-card">
+      <div class="who">Sua pista secreta — leia em voz alta para a equipe</div>
+      <div class="clue">${esc(s.clues[role])}</div>
+      <form class="lock-form" id="lock-form">
+        <input id="answer" autocomplete="off" placeholder="Resposta da equipe">
+        <button class="btn btn-gold" type="submit">Tentar abrir 🔓</button>
+      </form>
+      <div class="msg" id="msg"></div>
+      <button class="btn btn-ghost" id="hint" type="button" style="background:#efe7ff;color:#3b2370;border-color:#d9c8ff">💡 Pedir uma dica</button>
+      <div class="hint-box" id="hint-box"></div>
+      <div id="next-wrap"></div>
+    </div>
+    <div class="toolbar">
+      ${stage>0?'<button class="btn btn-ghost" id="back">← Cadeado anterior</button>':""}
+      <button class="btn btn-ghost" id="change">Trocar de papel</button>
+    </div>`;
+  }
+  app.innerHTML=body;
+  const change=document.getElementById("change");
+  if(change) change.addEventListener("click",renderStart);
+  const back=document.getElementById("back");
+  if(back) back.addEventListener("click",()=>{stage--;save();render();});
+  const advance=document.getElementById("advance");
+  if(advance) advance.addEventListener("click",()=>{stage++;save();render();});
+  if(role!=="tv"){
+    let hintIndex=0;
+    document.getElementById("hint").addEventListener("click",()=>{
+      const box=document.getElementById("hint-box");
+      if(hintIndex<s.hints.length){
+        box.textContent="💡 "+s.hints[hintIndex++];
+        box.classList.add("show");
+        hintsUsed++; save();
+      } else {
+        box.textContent="💡 Vocês já têm todas as dicas deste cadeado. Releiam as três pistas em voz alta!";
+        box.classList.add("show");
+      }
+    });
+    document.getElementById("lock-form").addEventListener("submit",e=>{
+      e.preventDefault();
+      const value=normalize(document.getElementById("answer").value);
+      const msg=document.getElementById("msg");
+      if(s.answers.map(normalize).includes(value)){
+        msg.textContent="✅ "+s.ok;
+        document.getElementById("answer").disabled=true;
+        document.getElementById("next-wrap").innerHTML=
+          `<button class="btn btn-gold" id="next" style="margin-top:14px">${stage===STAGES.length-1?"Abrir o baú 🏆":"Próximo cadeado →"}</button>
+           <p style="color:#5d5170">Não esqueçam de avançar a cena na TV também!</p>`;
+        document.getElementById("next").addEventListener("click",()=>{stage++;save();render();});
+      } else {
+        msg.textContent="🔒 Ainda não. Releiam as três pistas em voz alta e tentem de novo — sem pressa!";
+      }
+    });
+  }
+}
+render();
+</script>
+</body>
+</html>
