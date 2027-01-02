@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Criar conta — Escapaí</title>
+<link rel="stylesheet" href="css/escapai.css">
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">escapa<span>í</span></a>
+<a class="btn btn-ghost" href="login.html">Entrar</a>
+</nav></div></header>
+
+<main class="wrap auth-main">
+<form class="auth-card" id="register-form" novalidate>
+<h1>Criar sua conta</h1>
+<p class="sub">Sua conta guarda seus jogos comprados e o progresso da equipe. Leva menos de um minuto.</p>
+<div class="form-error" id="error" role="alert"></div>
+<div class="field">
+<label for="name">Nome</label>
+<input id="name" name="name" type="text" autocomplete="name" required>
+</div>
+<div class="field">
+<label for="email">E-mail</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+</div>
+<div class="field">
+<label for="password">Senha</label>
+<div class="password-row">
+<input id="password" name="password" type="password" autocomplete="new-password" required>
+<button class="show-pass" type="button" data-show="password">Mostrar</button>
+</div>
+<div class="hint">Pelo menos 8 caracteres. Não reutilize a senha do seu e-mail.</div>
+</div>
+<div class="field">
+<label for="password2">Confirmar senha</label>
+<div class="password-row">
+<input id="password2" name="password2" type="password" autocomplete="new-password" required>
+<button class="show-pass" type="button" data-show="password2">Mostrar</button>
+</div>
+</div>
+<button class="btn btn-gold" id="submit" type="submit">Criar conta</button>
+<p class="switch">Já tem conta? <a href="login.html">Entrar</a></p>
+<div class="mode-note" id="mode-note" hidden></div>
+</form>
+</main>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+(function () {
+  var form = document.getElementById("register-form");
+  var errorBox = document.getElementById("error");
+  var submit = document.getElementById("submit");
+  if (window.EscapaiAuth.mode() === "local") {
+    var note = document.getElementById("mode-note");
+    note.hidden = false;
+    note.textContent = "Modo local de teste: esta conta fica salva só neste navegador, até o Firebase Authentication ser ativado. Não use uma senha importante aqui.";
+  }
+  document.querySelectorAll("[data-show]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.getAttribute("data-show"));
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Ocultar" : "Mostrar";
+    });
+  });
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+    errorBox.classList.remove("show");
+    var name = document.getElementById("name").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var password2 = document.getElementById("password2").value;
+    if (password !== password2) {
+      errorBox.textContent = "As senhas não conferem. Digite a mesma senha nos dois campos.";
+      errorBox.classList.add("show");
+      return;
+    }
+    submit.disabled = true;
+    submit.textContent = "Criando conta…";
+    try {
+      await window.EscapaiAuth.register(name, email, password);
+      window.location.href = "conta.html";
+    } catch (err) {
+      errorBox.textContent = err.message;
+      errorBox.classList.add("show");
+      submit.disabled = false;
+      submit.textContent = "Criar conta";
+    }
+  });
+})();
+</script>
+</body>
+</html>
