@@ -55,7 +55,7 @@ footer{border-top:1px solid var(--line);padding:30px 0;color:var(--muted);font-s
 <header><div class="wrap"><nav>
 <a class="logo" href="#" style="text-decoration:none">escapa<span>í</span></a>
 <div class="links"><a href="#como-funciona">Como funciona</a><a href="#jogos">Jogos</a><a href="#demo">Demo grátis</a><a href="#faq">Perguntas</a></div>
-<a class="btn btn-gold" href="#jogos">Escolher um jogo</a>
+<div style="display:flex;gap:12px;align-items:center"><span data-auth-slot><a href="login.html" style="font-weight:900;text-decoration:none">Entrar</a></span><a class="btn btn-gold" href="cadastro.html">Criar conta</a></div>
 </nav></div></header>
 
 <main class="wrap">
@@ -163,5 +163,7 @@ document.querySelectorAll(".buy").forEach(b=>b.addEventListener("click",()=>toas
 $("waitlist").addEventListener("submit",e=>{e.preventDefault();toast("Lista de lançamento ainda em configuração — nenhum e-mail foi enviado ou salvo.");e.target.reset();});
 render();
 </script>
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
 </body>
 </html>
