@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Minha conta — Escapaí</title>
+<link rel="stylesheet" href="css/escapai.css">
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="index.html">escapa<span>í</span></a>
+<button class="btn btn-ghost" id="logout" type="button">Sair</button>
+</nav></div></header>
+
+<main class="wrap" style="padding:56px 0 72px">
+<span class="eyebrow" style="display:inline-block;padding:7px 12px;border:1px solid #ffc94d66;border-radius:999px;color:var(--gold);font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase">Minha conta</span>
+<h1 id="greeting" style="font-size:clamp(36px,6vw,58px);letter-spacing:-.04em;margin:18px 0 8px">Carregando…</h1>
+<p id="account-email" style="color:var(--muted);font-size:18px;margin:0"></p>
+<div class="mode-note" id="mode-note" hidden style="max-width:640px"></div>
+
+<div class="account-grid">
+<div class="account-card">
+<h2>Meus jogos</h2>
+<p>Você ainda não comprou nenhum jogo. Quando comprar, o link único da partida aparece aqui.</p>
+<a class="btn btn-gold" href="index.html#jogos">Ver jogos</a>
+</div>
+<div class="account-card">
+<h2>Demo grátis</h2>
+<p>Treine a equipe nos 3 cadeados da demonstração, sem gastar nada.</p>
+<a class="btn btn-ghost" href="index.html#demo">Jogar a demo</a>
+</div>
+<div class="account-card">
+<h2>Como funciona</h2>
+<p>História na TV, pistas diferentes no celular de cada jogador, sem baixar aplicativo.</p>
+<a class="btn btn-ghost" href="index.html#como-funciona">Entender o formato</a>
+</div>
+</div>
+</main>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/auth.js"></script>
+<script>
+(async function () {
+  var user = await window.EscapaiAuth.currentUser();
+  if (!user) {
+    window.location.href = "login.html";
+    return;
+  }
+  var first = (user.name || "").split(" ")[0];
+  document.getElementById("greeting").textContent = first ? "Olá, " + first + "!" : "Olá!";
+  document.getElementById("account-email").textContent = user.email;
+  if (window.EscapaiAuth.mode() === "local") {
+    var note = document.getElementById("mode-note");
+    note.hidden = false;
+    note.textContent = "Você está no modo local de teste: esta conta existe só neste navegador. Com o Firebase Authentication ativado, a mesma tela passa a usar contas de verdade.";
+  }
+  document.getElementById("logout").addEventListener("click", async function () {
+    await window.EscapaiAuth.logout();
+    window.location.href = "index.html";
+  });
+})();
+</script>
+</body>
+</html>
